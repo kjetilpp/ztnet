@@ -127,8 +127,8 @@ export const UnlinkedNetwork = () => {
 			},
 			column: { id },
 		}) => {
-			const { data: adminUsers } = api.admin.getUsers.useQuery({
-				isAdmin: true,
+			const { data: users } = api.admin.getUsers.useQuery({
+				isAdmin: false,
 			});
 			const initialValue = getValue();
 			// eslint-disable-next-line react-hooks/rules-of-hooks
@@ -166,9 +166,9 @@ export const UnlinkedNetwork = () => {
 						<option disabled value="defaultOption">
 							Assign User
 						</option>
-						{adminUsers?.map((user) => (
+						{users?.map((user) => (
 							<option key={user.id} value={user.id} data-username={user.name}>
-								{user.name}
+								{user.name} ({user.email})
 							</option>
 						))}
 					</select>

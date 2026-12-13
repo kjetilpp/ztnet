@@ -16,8 +16,9 @@ jest.mock("~/utils/ztApi", () => ({
 }));
 jest.mock("~/server/db", () => ({
 	prisma: {
-		user: { update: jest.fn() },
-		network: { findUnique: jest.fn(), findMany: jest.fn() },
+		user: { findUnique: jest.fn(), update: jest.fn() },
+		globalOptions: { findFirst: jest.fn() },
+		network: { count: jest.fn(), findUnique: jest.fn(), findMany: jest.fn() },
 	},
 }));
 
@@ -28,6 +29,16 @@ import type { Session } from "~/lib/authTypes";
 const updateUser = prisma.user.update as jest.Mock;
 const findNetwork = prisma.network.findUnique as jest.Mock;
 const findNetworks = prisma.network.findMany as jest.Mock;
+const findUser = prisma.user.findUnique as jest.Mock;
+const findOptions = prisma.globalOptions.findFirst as jest.Mock;
+const countNetworks = prisma.network.count as jest.Mock;
+
+const assign = () =>
+	caller.admin.assignNetworkToUser({ userId: "user-b", nwid: "5686b90640db97c7" });
+const regularUser = (maxNetworks: number) => ({
+	role: "USER",
+	userGroup: { maxNetworks },
+});
 
 const caller = appRouter.createCaller({
 	session: { user: { id: "admin-a", role: "ADMIN" } } as unknown as Session,
@@ -41,6 +52,9 @@ describe("admin.assignNetworkToUser", () => {
 	beforeEach(() => {
 		updateUser.mockReset().mockResolvedValue({ network: [] });
 		findNetwork.mockReset().mockResolvedValue(null);
+		findUser.mockReset().mockResolvedValue({ role: "ADMIN", userGroup: null });
+		findOptions.mockReset().mockResolvedValue({ enablePersonalNetworks: true });
+		countNetworks.mockReset().mockResolvedValue(0);
 	});
 
 	it("assigns the network to the selected user", async () => {
@@ -93,5 +107,39 @@ describe("admin.assignNetworkToUser", () => {
 			},
 			select: { nwid: true },
 		});
+	});
+
+	it("assigns to a regular user within the group limit", async () => {
+		findUser.mockResolvedValue(regularUser(2));
+		countNetworks.mockResolvedValue(1);
+
+		await assign();
+
+		expect(updateUser).toHaveBeenCalledWith(
+			expect.objectContaining({ where: { id: "user-b" } }),
+		);
+	});
+
+	it("rejects a regular user who is at the group limit", async () => {
+		findUser.mockResolvedValue(regularUser(1));
+		countNetworks.mockResolvedValue(1);
+
+		await expect(assign()).rejects.toThrow("maximum number of networks");
+		expect(updateUser).not.toHaveBeenCalled();
+	});
+
+	it("rejects a regular user when personal networks are disabled", async () => {
+		findUser.mockResolvedValue(regularUser(5));
+		findOptions.mockResolvedValue({ enablePersonalNetworks: false });
+
+		await expect(assign()).rejects.toThrow("Personal networks are disabled");
+		expect(updateUser).not.toHaveBeenCalled();
+	});
+
+	it("rejects a user that does not exist", async () => {
+		findUser.mockResolvedValue(null);
+
+		await expect(assign()).rejects.toThrow("User not found");
+		expect(updateUser).not.toHaveBeenCalled();
 	});
 });

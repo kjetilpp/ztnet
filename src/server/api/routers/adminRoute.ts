@@ -940,6 +940,36 @@ export const adminRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
+			const recipient = await ctx.prisma.user.findUnique({
+				where: { id: input.userId },
+				select: { role: true, userGroup: true },
+			});
+			if (!recipient) {
+				return throwError("User not found!", "NOT_FOUND");
+			}
+
+			// A regular user gets the same limits as when creating a network.
+			if (recipient.role !== Role.ADMIN) {
+				const options = await ctx.prisma.globalOptions.findFirst({
+					where: { id: 1 },
+					select: { enablePersonalNetworks: true },
+				});
+				if (options && !options.enablePersonalNetworks) {
+					return throwError("Personal networks are disabled.");
+				}
+
+				if (recipient.userGroup) {
+					const networkCount = await ctx.prisma.network.count({
+						where: { authorId: input.userId },
+					});
+					if (networkCount >= recipient.userGroup.maxNetworks) {
+						return throwError(
+							"The user has reached the maximum number of networks allowed for their user group.",
+						);
+					}
+				}
+			}
+
 			try {
 				// console.log(ipAssignmentPools);
 				// Store the created network in the database
