@@ -115,6 +115,8 @@ In the Admin => Controller page, a new table will appear displaying all the "unl
 
 ZTNET stores the user ID for all networks created in PostgreSQL. If a network was created outside of ZTNET, it will be considered "unlinked." To manage these networks within ZTNET, you need to assign them to a user.
 
+The owner of a personal network can also release it from the network options, and an organization admin can release an organization network from the network page. A released network keeps its devices and member data, and shows up in the same table again. Its new owner can then [transfer it to another user](/usage/transfer-networks/) if needed. To move a network to another organization, release it, give it to a user who is a member of that organization, and move it from the network options.
+
 Select a user from the dropdown menu to link the network to the chosen user. This will integrate the network into ZTNET, allowing for seamless management through the ZTNET interface.
 
 **Example:**  

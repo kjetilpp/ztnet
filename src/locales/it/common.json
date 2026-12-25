@@ -39,6 +39,7 @@
 		"addNetwork": "Crea una rete",
 		"deleteNetwork": "Elimina rete",
 		"moveNetwork": "Sposta rete",
+		"releaseNetwork": "Rilascia rete",
 		"moveNetworkToOrganization": "Sposta rete in un'organizzazione",
 		"leaveOrganization": "Abbandona organizzazione",
 		"inviteUser": "Invita utente",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Sposta rete",
 				"description": "L'ID si trova nell'URL dell'organizzazione.",
-				"warningText": "<strong>Attenzione:</strong> il trasferimento sposta la rete e i relativi membri nell'organizzazione selezionata. L'azione è irreversibile e non può essere annullata. Verificare con attenzione l'ID dell'organizzazione prima di procedere.<br></br>Sono inoltre necessari i permessi di scrittura sull'organizzazione di destinazione."
+				"warningText": "<strong>Attenzione:</strong> il trasferimento sposta la rete e i relativi membri nell'organizzazione selezionata. Non sarà possibile riportarla indietro autonomamente: un amministratore dell'organizzazione deve rilasciarla, poi un amministratore dell'istanza può assegnarla di nuovo. Verificare con attenzione l'ID dell'organizzazione prima di procedere.<br></br>Sono inoltre necessari i permessi di scrittura sull'organizzazione di destinazione."
+			},
+			"releaseNetwork": {
+				"title": "Rilascia rete",
+				"description": "Rinuncia alla proprietà senza eliminare la rete.",
+				"warningText": "<strong>Attenzione:</strong> Perderai l'accesso a questa rete. I dispositivi restano connessi e solo un amministratore dell'istanza può assegnarla di nuovo."
 			},
 			"deleteNetwork": {
 				"title": "Elimina rete",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Reti non collegate totali:",
 				"unlinkedNetworks": {
 					"title": "Reti non collegate",
-					"description": "Questa sezione mostra una tabella di tutte le reti attualmente non collegate ad alcun utente nel database di ZTNET. In genere provengono da controller ZeroTier personalizzati aggiunti dagli utenti ma non ancora gestiti in ZTNET. La tabella consente di assegnare queste reti non gestite a specifici utenti amministratori. Può essere utile, in particolare, quando un utente ha aggiunto un controller ZeroTier personalizzato non ancora gestito da ZTNET.",
+					"description": "Questa sezione mostra una tabella di tutte le reti attualmente non collegate ad alcun utente nel database di ZTNET. In genere provengono da controller ZeroTier personalizzati aggiunti dagli utenti ma non ancora gestiti in ZTNET. La tabella consente di assegnare queste reti non gestite a utenti specifici. Può essere utile, in particolare, quando un utente ha aggiunto un controller ZeroTier personalizzato non ancora gestito da ZTNET.",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "Nome della rete",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Assegnare l'utente {user} alla rete {network}?",
-						"description": "L'operazione non può essere annullata"
+						"description": "Il nuovo proprietario può rilasciare di nuovo la rete, dalle opzioni della rete."
 					}
 				}
 			},

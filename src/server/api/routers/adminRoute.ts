@@ -900,7 +900,11 @@ export const adminRouter = createTRPCRouter({
 		.query(async ({ ctx, input }) => {
 			try {
 				const ztNetworks = (await ztController.get_controller_networks(ctx)) as string[];
+				// a released network still has its row, but no owner
 				const dbNetworks = await ctx.prisma.network.findMany({
+					where: {
+						OR: [{ authorId: { not: null } }, { organizationId: { not: null } }],
+					},
 					select: { nwid: true },
 				});
 
@@ -939,17 +943,21 @@ export const adminRouter = createTRPCRouter({
 			try {
 				// console.log(ipAssignmentPools);
 				// Store the created network in the database
+				const released = await ctx.prisma.network.findUnique({
+					where: { nwid: input.nwid },
+					select: { nwid: true },
+				});
 				const updatedUser = await ctx.prisma.user.update({
 					where: {
 						id: input.userId,
 					},
 					data: {
-						network: {
-							create: {
-								nwid: input.nwid,
-								name: input.nwname || "",
-							},
-						},
+						network: released
+							? // the filters keep an owned network from being taken over
+								{
+									connect: { nwid: input.nwid, authorId: null, organizationId: null },
+								}
+							: { create: { nwid: input.nwid, name: input.nwname || "" } },
 					},
 					select: {
 						network: true,

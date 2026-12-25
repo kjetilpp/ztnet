@@ -39,6 +39,7 @@
 		"addNetwork": "新增網路",
 		"deleteNetwork": "刪除網路",
 		"moveNetwork": "移動網路",
+		"releaseNetwork": "釋出網路",
 		"moveNetworkToOrganization": "將網路移至組織",
 		"leaveOrganization": "離開組織",
 		"inviteUser": "邀請使用者",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "移動網路",
 				"description": "您可以在組織的URL中找到ID。",
-				"warningText": "<strong>警告：</strong>轉移網路將把網路及其成員移至所選組織。此操作不可逆轉，也無法復原。在進行之前，請仔細確認組織的ID。<br></br>另外，請確保您有權將網路轉移到目標組織的寫入權限。"
+				"warningText": "<strong>警告：</strong>轉移網路將把網路及其成員移至所選組織。您無法自行將其移回：需要先由組織管理員釋出此網路，然後執行個體管理員才能重新指派。在進行之前，請仔細確認組織的ID。<br></br>另外，請確保您有權將網路轉移到目標組織的寫入權限。"
+			},
+			"releaseNetwork": {
+				"title": "釋出網路",
+				"description": "放棄擁有權，但不刪除網路。",
+				"warningText": "<strong>警告：</strong> 您將失去此網路的存取權限。裝置會保持連線，只有執行個體管理員可以重新指派此網路。"
 			},
 			"deleteNetwork": {
 				"title": "刪除網路",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "總未連結網路：",
 				"unlinkedNetworks": {
 					"title": "未連結的網路",
-					"description": "此部分提供了ZTNET資料庫中所有尚未連結到任何使用者的網路的表格。這些網路通常源自使用者新增的但尚未在ZTNET中管理的自定義ZeroTier控制器。該表格使您有機會將這些未管理的網路分配給特定的管理員使用者。如果使用者新增了一個尚未被ZTNET管理的自定義ZeroTier控制器，這可能特別有幫助。",
+					"description": "此部分提供了ZTNET資料庫中所有尚未連結到任何使用者的網路的表格。這些網路通常源自使用者新增的但尚未在ZTNET中管理的自定義ZeroTier控制器。該表格使您有機會將這些未管理的網路分配給特定的使用者。如果使用者新增了一個尚未被ZTNET管理的自定義ZeroTier控制器，這可能特別有幫助。",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "網路名稱",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "您確定要將使用者 {user} 分配給網路 {network} 嗎？",
-						"description": "此操作無法復原"
+						"description": "新的擁有者可以在網路選項中再次釋出此網路。"
 					}
 				}
 			},

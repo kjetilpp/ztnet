@@ -39,6 +39,7 @@
 		"addNetwork": "Créer un réseau",
 		"deleteNetwork": "Supprimer le réseau",
 		"moveNetwork": "Déplacer le réseau",
+		"releaseNetwork": "Libérer le réseau",
 		"moveNetworkToOrganization": "Déplacer le réseau vers l'organisation",
 		"leaveOrganization": "Quitter l'organisation",
 		"inviteUser": "Inviter un utilisateur",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Déplacer le réseau",
 				"description": "Vous pouvez localiser l'ID dans l'URL de l'organisation.",
-				"warningText": "<strong>Avertissement:</strong> Le transfert du réseau déplacera à la fois le réseau et ses membres vers l'organisation sélectionnée. Cette action est irréversible et ne peut être annulée. Veuillez confirmer soigneusement l'identifiant de l'organisation avant de continuer.<br></br>De plus, assurez-vous que vous disposez des autorisations d’écriture sur l’organisation vers laquelle vous transférez le réseau."
+				"warningText": "<strong>Avertissement:</strong> Le transfert du réseau déplacera à la fois le réseau et ses membres vers l'organisation sélectionnée. Vous ne pourrez pas le reprendre vous-même : un administrateur de l'organisation doit le libérer, puis un administrateur de l'instance peut l'attribuer à nouveau. Veuillez confirmer soigneusement l'identifiant de l'organisation avant de continuer.<br></br>De plus, assurez-vous que vous disposez des autorisations d’écriture sur l’organisation vers laquelle vous transférez le réseau."
+			},
+			"releaseNetwork": {
+				"title": "Libérer le réseau",
+				"description": "Renoncer à la propriété sans supprimer le réseau.",
+				"warningText": "<strong>Attention :</strong> Vous perdrez l'accès à ce réseau. Les appareils restent connectés et seul un administrateur de l'instance peut l'attribuer à nouveau."
 			},
 			"deleteNetwork": {
 				"title": "Supprimer le réseau",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Total des réseaux non liés :",
 				"unlinkedNetworks": {
 					"title": "Réseaux non liés",
-					"description": "Cette section fournit un tableau de tous les réseaux qui ne sont actuellement liés à aucun utilisateur dans la base de données ztnet. Ceux-ci proviennent généralement de contrôleurs ZeroTier personnalisés qui ont été ajoutés par les utilisateurs mais qui ne sont pas encore gérés dans ZTNET. Le tableau vous donne la possibilité d'attribuer ces réseaux non gérés à des utilisateurs administrateurs spécifiques. Cela peut être particulièrement utile si un utilisateur a ajouté un contrôleur ZeroTier personnalisé qui n'a pas encore été géré par ZTNET.",
+					"description": "Cette section fournit un tableau de tous les réseaux qui ne sont actuellement liés à aucun utilisateur dans la base de données ztnet. Ceux-ci proviennent généralement de contrôleurs ZeroTier personnalisés qui ont été ajoutés par les utilisateurs mais qui ne sont pas encore gérés dans ZTNET. Le tableau vous donne la possibilité d'attribuer ces réseaux non gérés à des utilisateurs spécifiques. Cela peut être particulièrement utile si un utilisateur a ajouté un contrôleur ZeroTier personnalisé qui n'a pas encore été géré par ZTNET.",
 					"table": {
 						"nwid": "Identifiant réseau",
 						"networkName": "Nom de réseau",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Êtes-vous sûr de vouloir attribuer l'utilisateur {user} au réseau {network}?",
-						"description": "Cette action ne peut pas être annulée"
+						"description": "Le nouveau propriétaire peut libérer à nouveau le réseau, depuis les options du réseau."
 					}
 				}
 			},

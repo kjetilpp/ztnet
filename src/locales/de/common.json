@@ -39,6 +39,7 @@
 		"addNetwork": "Netzwerk anlegen",
 		"deleteNetwork": "Netzwerk löschen",
 		"moveNetwork": "Netzwerk verschieden",
+		"releaseNetwork": "Netzwerk freigeben",
 		"moveNetworkToOrganization": "Netzwerk in Organisation verschieben",
 		"leaveOrganization": "Organisation verlassen",
 		"inviteUser": "Benutzer einladen",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Netzwerk verschieben",
 				"description": "Sie finden die ID in der URL der Organisation.",
-				"warningText": "<strong>Warnung:</strong> Durch die Übertragung des Netzwerks werden sowohl das Netzwerk als auch seine Mitglieder in die ausgewählte Organisation verschoben. Dieser Vorgang ist irreversibel und kann nicht rückgängig gemacht werden. Bitte überprüfen Sie die Organisations-ID, bevor Sie fortfahren. <br></br>Stellen Sie außerdem sicher, dass Sie über Schreibrechte für die Organisation verfügen, in die Sie das Netzwerk übertragen möchten."
+				"warningText": "<strong>Warnung:</strong> Durch die Übertragung des Netzwerks werden sowohl das Netzwerk als auch seine Mitglieder in die ausgewählte Organisation verschoben. Sie können es nicht selbst zurückverschieben: Ein Organisationsadministrator muss es freigeben, danach kann ein Administrator der Instanz es neu zuweisen. Bitte überprüfen Sie die Organisations-ID, bevor Sie fortfahren. <br></br>Stellen Sie außerdem sicher, dass Sie über Schreibrechte für die Organisation verfügen, in die Sie das Netzwerk übertragen möchten."
+			},
+			"releaseNetwork": {
+				"title": "Netzwerk freigeben",
+				"description": "Die Eigentümerschaft abgeben, ohne das Netzwerk zu löschen.",
+				"warningText": "<strong>Warnung:</strong> Sie verlieren den Zugriff auf dieses Netzwerk. Die Geräte bleiben verbunden, und nur ein Administrator der Instanz kann es neu zuweisen."
 			},
 			"deleteNetwork": {
 				"title": "Netzwerk löschen",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Nichtverbundene Netzwerke insgesamt:",
 				"unlinkedNetworks": {
 					"title": "Nichtverbundene Netzwerke",
-					"description": "Dieser Abschnitt listet alle Netzwerke, die mit keinem Benutzer in der ztnet-Datenbank verknüpft sind. Diese stammen in der Regel von benutzerdefinierten ZeroTier-Controllern, die von Benutzern hinzugefügt wurden, aber noch nicht innerhalb von ZTNET verwaltet werden. Die Tabelle bietet Ihnen die Möglichkeit, diese nicht verwalteten Netzwerke bestimmten Admin-Benutzern zuzuweisen. Dies ist hilfreich, wenn ein Benutzer einen benutzerdefinierten ZeroTier-Controller hinzugefügt hat, der noch nicht von ZTNET verwaltet wird.",
+					"description": "Dieser Abschnitt listet alle Netzwerke, die mit keinem Benutzer in der ztnet-Datenbank verknüpft sind. Diese stammen in der Regel von benutzerdefinierten ZeroTier-Controllern, die von Benutzern hinzugefügt wurden, aber noch nicht innerhalb von ZTNET verwaltet werden. Die Tabelle bietet Ihnen die Möglichkeit, diese nicht verwalteten Netzwerke bestimmten Benutzern zuzuweisen. Dies ist hilfreich, wenn ein Benutzer einen benutzerdefinierten ZeroTier-Controller hinzugefügt hat, der noch nicht von ZTNET verwaltet wird.",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "Netzwerkname",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Sind Sie sicher, dass Sie den Benutzer {user} dem Netzwerk {network} zuweisen möchten?",
-						"description": "Diese Aktion kann nicht rückgängig gemacht werden"
+						"description": "Der neue Eigentümer kann das Netzwerk in den Netzwerkoptionen wieder freigeben."
 					}
 				}
 			},

@@ -46,6 +46,7 @@ import {
 } from "../services/memberStatusLogService";
 import { MemberStatusEventQuerySchema } from "./_schema";
 import { REMOVE_PERMANENTLY_DELETED_ROLE } from "./memberRouter";
+import { networkMembersChannel } from "~/utils/socketChannels";
 
 const RouteSchema = z.object({
 	target: z
@@ -551,6 +552,45 @@ export const networkRouter = createTRPCRouter({
 
 			const members = await attachLiveStatus(ctx, rows, peersByAddress);
 			return { members, totalCount, authorizedCount };
+		}),
+	// Gives up ownership of a network without deleting it. The row is kept, so
+	// member names, notes and tags survive until an admin assigns it again.
+	releaseNetwork: protectedProcedure
+		.input(z.object({ nwid: z.string({ error: "Invalid network ID provided" }) }))
+		.mutation(async ({ ctx, input }) => {
+			// The owner of a personal network, or an ADMIN of the owning organization
+			await checkNetworkAccess(ctx, input.nwid, Role.ADMIN);
+
+			const network = await ctx.prisma.network.findUnique({
+				where: { nwid: input.nwid },
+				select: { organizationId: true },
+			});
+			const organizationId = network?.organizationId ?? null;
+
+			// The filter repeats the ownership that was just checked, so a network
+			// that moved in the meantime is left alone
+			const { count } = await ctx.prisma.network.updateMany({
+				where: organizationId
+					? { nwid: input.nwid, organizationId }
+					: { nwid: input.nwid, authorId: ctx.session.user.id, organizationId: null },
+				data: { authorId: null, organizationId: null },
+			});
+			if (count === 0) {
+				return throwError("Network not found!", "NOT_FOUND");
+			}
+
+			// Stop live updates to anyone who still has the network open
+			ctx.wss
+				?.in(networkMembersChannel(input.nwid))
+				.socketsLeave(networkMembersChannel(input.nwid));
+
+			await ctx.prisma.activityLog.create({
+				data: {
+					action: `Released network ${input.nwid}`,
+					performedById: ctx.session.user.id,
+					organizationId,
+				},
+			});
 		}),
 	deleteNetwork: protectedProcedure
 		.input(

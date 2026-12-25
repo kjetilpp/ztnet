@@ -39,6 +39,7 @@
 		"addNetwork": "Opprett et nettverk",
 		"deleteNetwork": "Slett nettverk",
 		"moveNetwork": "Flytt nettverk",
+		"releaseNetwork": "Frigi nettverk",
 		"moveNetworkToOrganization": "Flytt nettverk til organisasjon",
 		"leaveOrganization": "Forlat Organisasjon",
 		"inviteUser": "Inviter Bruker",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Flytt nettverk",
 				"description": "Du kan finne ID-en i organisasjonens URL.",
-				"warningText": "<strong>Advarsel:</strong> Overføring av nettverket vil flytte både nettverket og dets medlemmer til den valgte organisasjonen. Denne handlingen er ugjenkallelig og kan ikke angres. Vennligst bekreft organisasjonens ID nøye før du fortsetter.<br></br>I tillegg, sørg for at du har skriverettigheter til organisasjonen du overfører nettverket til."
+				"warningText": "<strong>Advarsel:</strong> Overføring av nettverket vil flytte både nettverket og dets medlemmer til den valgte organisasjonen. Du kan ikke flytte det tilbake selv: en organisasjonsadministrator må frigi det, og deretter kan administratoren tildele det på nytt. Vennligst bekreft organisasjonens ID nøye før du fortsetter.<br></br>I tillegg, sørg for at du har skriverettigheter til organisasjonen du overfører nettverket til."
+			},
+			"releaseNetwork": {
+				"title": "Frigi nettverk",
+				"description": "Gi fra deg eierskapet uten å slette nettverket.",
+				"warningText": "<strong>Advarsel:</strong> Du mister tilgangen til nettverket. Enhetene forblir tilkoblet, og bare administratoren kan tildele det på nytt."
 			},
 			"deleteNetwork": {
 				"title": "Slett nettverk",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Totalt Uknyttede Nettverk:",
 				"unlinkedNetworks": {
 					"title": "Ikke linket nettverk",
-					"description": "Denne delen gir en tabell over alle nettverkene som for øyeblikket ikke er knyttet til noen bruker i ztnet-databasen. Disse stammer typisk fra tilpassede ZeroTier-kontrollere som har blitt lagt til av brukere, men som ennå ikke er administrert innen ZTNET. Tabellen gir deg muligheten til å tildele disse uadministrerte nettverkene til bestemte admin-brukere. Dette kan være spesielt nyttig hvis en bruker har lagt til en tilpasset ZeroTier-kontroller som ennå ikke er administrert av ZTNET.",
+					"description": "Denne delen gir en tabell over alle nettverkene som for øyeblikket ikke er knyttet til noen bruker i ztnet-databasen. Disse stammer typisk fra tilpassede ZeroTier-kontrollere som har blitt lagt til av brukere, men som ennå ikke er administrert innen ZTNET. Tabellen gir deg muligheten til å tildele disse uadministrerte nettverkene til bestemte brukere. Dette kan være spesielt nyttig hvis en bruker har lagt til en tilpasset ZeroTier-kontroller som ennå ikke er administrert av ZTNET.",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "Nettverksnavn",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Er du sikker på at du vil tilordne bruker {user} til nettverk {network}?",
-						"description": "Denne handlingen kan ikke angres"
+						"description": "Den nye eieren kan frigi nettverket igjen fra nettverksinnstillingene."
 					}
 				}
 			},

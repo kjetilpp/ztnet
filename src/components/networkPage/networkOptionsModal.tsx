@@ -21,6 +21,7 @@ const NetworkOptionsModal = ({ networkId }: Iprops) => {
 	const handleApiSuccess = useTrpcApiSuccessHandler();
 
 	const [action, setAction] = useState({ deleteNetwork: false, moveNetwork: false });
+	const [confirmRelease, setConfirmRelease] = useState(false);
 	const closeModal = useModalStore((state) => state.closeModal);
 
 	const { refetch: refetchNetwork } = api.network.getUserNetworks.useQuery({
@@ -33,6 +34,11 @@ const NetworkOptionsModal = ({ networkId }: Iprops) => {
 			onSuccess: handleApiSuccess({ actions: [refetchNetwork, closeModal] }),
 		});
 
+	const { mutate: releaseNetwork } = api.network.releaseNetwork.useMutation({
+		onError: handleApiError,
+		onSuccess: handleApiSuccess({ actions: [refetchNetwork, closeModal] }),
+	});
+
 	if (loadingDeleteNetwork) {
 		return (
 			<div className="fixed inset-0 z-50 flex items-center justify-center">
@@ -43,6 +49,49 @@ const NetworkOptionsModal = ({ networkId }: Iprops) => {
 	return (
 		<div className="space-y-10">
 			<TransferNetworkToOrganization networkId={networkId} />
+			<div className="space-y-5">
+				<div>
+					<header className="text-md">
+						{t("networkActionModal.releaseNetwork.title")}
+					</header>
+					<p className="text-sm text-gray-500">
+						{t("networkActionModal.releaseNetwork.description")}
+					</p>
+				</div>
+				{confirmRelease ? (
+					<div className="space-y-5">
+						<p className="text-sm text-red-600">
+							{t.rich("networkActionModal.releaseNetwork.warningText", {
+								strong: (children) => <strong>{children}</strong>,
+							})}
+						</p>
+						<div className="flex gap-5">
+							<button
+								onClick={() => releaseNetwork({ nwid: networkId })}
+								type="button"
+								className="btn-sm btn-error btn w-2/6"
+							>
+								{b("imSure")}
+							</button>
+							<button
+								onClick={() => setConfirmRelease(false)}
+								type="button"
+								className="btn-sm btn w-2/6"
+							>
+								{b("cancel")}
+							</button>
+						</div>
+					</div>
+				) : (
+					<button
+						onClick={() => setConfirmRelease(true)}
+						type="button"
+						className="btn-sm btn btn-primary"
+					>
+						{b("releaseNetwork")}
+					</button>
+				)}
+			</div>
 			<div className={cn("space-y-5", { "opacity-30": false })}>
 				<div>
 					<header className="text-md">

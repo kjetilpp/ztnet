@@ -39,6 +39,7 @@
 		"addNetwork": "Utwórz sieć",
 		"deleteNetwork": "Usuń sieć",
 		"moveNetwork": "Przenieś sieć",
+		"releaseNetwork": "Zwolnij sieć",
 		"moveNetworkToOrganization": "Przenieś sieć do organizacji",
 		"leaveOrganization": "Opuść organizację",
 		"inviteUser": "Zaproś użytkownika",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Przenieś sieć",
 				"description": "Identyfikator organizacji można znaleźć w adresie URL.",
-				"warningText": "<strong>Ostrzeżenie:</strong> Czynność ta spowoduje nieodwracalne przeniesienie sieci do organizacji, wszystkich powiązanych członków sieci, ustawień i danych. Tego procesu nie będzie można cofnąć. Przed przystąpieniem do przenoszenia upewnij się, że wykonałeś kopię zapasową wszystkich niezbędnych informacji."
+				"warningText": "<strong>Ostrzeżenie:</strong> Czynność ta spowoduje przeniesienie sieci do organizacji, wszystkich powiązanych członków sieci, ustawień i danych. Nie można jej samodzielnie przenieść z powrotem: administrator organizacji musi ją zwolnić, a następnie administrator instancji może przypisać ją ponownie. Przed przystąpieniem do przenoszenia upewnij się, że wykonałeś kopię zapasową wszystkich niezbędnych informacji."
+			},
+			"releaseNetwork": {
+				"title": "Zwolnij sieć",
+				"description": "Zrzeknij się własności bez usuwania sieci.",
+				"warningText": "<strong>Ostrzeżenie:</strong> Utracisz dostęp do tej sieci. Urządzenia pozostaną połączone, a tylko administrator instancji może przypisać ją ponownie."
 			},
 			"deleteNetwork": {
 				"title": "Usuń sieć",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Liczba wszystkich niepodpiętych sieci:",
 				"unlinkedNetworks": {
 					"title": "Niepodpięte sieci",
-					"description": "Ta sekcja zawiera listę wszystkich sieci, które nie są obecnie podpięte do żadnego użytkownika w bazie danych ZTnet. Zwykle pochodzą one z niestandardowych kontrolerów ZeroTier, które zostały dodane przez użytkowników, ale nie są jeszcze zarządzane w ZTNET. Lista ta daje możliwość przypisania niezarządzanych sieci konkretnym użytkownikom administracyjnym. Może to być szczególnie przydatne, jeśli użytkownik dodał niestandardowy kontroler ZeroTier, który nie był jeszcze zarządzany przez ZTnet.",
+					"description": "Ta sekcja zawiera listę wszystkich sieci, które nie są obecnie podpięte do żadnego użytkownika w bazie danych ZTnet. Zwykle pochodzą one z niestandardowych kontrolerów ZeroTier, które zostały dodane przez użytkowników, ale nie są jeszcze zarządzane w ZTNET. Lista ta daje możliwość przypisania niezarządzanych sieci konkretnym użytkownikom. Może to być szczególnie przydatne, jeśli użytkownik dodał niestandardowy kontroler ZeroTier, który nie był jeszcze zarządzany przez ZTnet.",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "Nazwa sieci",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Czy na pewno chcesz przypisać użytkownika {user} do sieci {network}?",
-						"description": "Ta operacja nie może być cofnięta"
+						"description": "Nowy właściciel może ponownie zwolnić sieć w opcjach sieci."
 					}
 				}
 			},

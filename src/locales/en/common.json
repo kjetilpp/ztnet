@@ -39,6 +39,7 @@
 		"addNetwork": "Create a network",
 		"deleteNetwork": "Delete network",
 		"moveNetwork": "Move network",
+		"releaseNetwork": "Release network",
 		"moveNetworkToOrganization": "Move network to organization",
 		"leaveOrganization": "Leave Organization",
 		"inviteUser": "Invite User",
@@ -236,7 +237,12 @@
 			"moveNetwork": {
 				"title": "Move network",
 				"description": "You can locate the ID in the organization URL.",
-				"warningText": "<strong>Warning:</strong> Transferring the network will move both the network and its members to the selected organization. This action is irreversible and cannot be undone. Please confirm the organization ID carefully before proceeding.<br></br>Additionally, ensure you have write permissions to the organization to which you are transferring the network."
+				"warningText": "<strong>Warning:</strong> Transferring the network will move both the network and its members to the selected organization. You cannot move it back yourself: an organization admin must release it, and an instance administrator can then assign it again. Please confirm the organization ID carefully before proceeding.<br></br>Additionally, ensure you have write permissions to the organization to which you are transferring the network."
+			},
+			"releaseNetwork": {
+				"title": "Release network",
+				"description": "Give up ownership without deleting the network.",
+				"warningText": "<strong>Warning:</strong> You lose access to this network. Devices stay connected, and only an instance administrator can assign it again."
 			},
 			"deleteNetwork": {
 				"title": "Delete network",
@@ -887,7 +893,7 @@
 				"totalUnlinkedNetworks": "Total Unlinked Networks:",
 				"unlinkedNetworks": {
 					"title": "Unlinked Networks",
-					"description": "This section provides a table of all networks that are not currently linked to any user in the ztnet database. These typically originate from custom ZeroTier controllers that have been added by users but are not yet managed within ZTNET. The table gives you the opportunity to assign these unmanaged networks to specific admin users. This can be particularly helpful if a user has added a custom ZeroTier controller that hasn't been managed by ZTNET yet.",
+					"description": "This section provides a table of all networks that are not currently linked to any user in the ztnet database. These typically originate from custom ZeroTier controllers that have been added by users but are not yet managed within ZTNET. The table gives you the opportunity to assign these unmanaged networks to specific users. This can be particularly helpful if a user has added a custom ZeroTier controller that hasn't been managed by ZTNET yet.",
 					"table": {
 						"nwid": "nwid",
 						"networkName": "Network name",
@@ -897,7 +903,7 @@
 					},
 					"assignModal": {
 						"title": "Are you sure you want to assign user {user} to network {network}?",
-						"description": "This action cannot be undone"
+						"description": "The new owner can release the network again from the network options."
 					}
 				}
 			},

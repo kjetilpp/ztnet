@@ -30,6 +30,7 @@ import useOrganizationWebsocket from "~/hooks/useOrganizationWebsocket";
 import NetworkLoadingSkeleton from "~/components/shared/networkLoadingSkeleton";
 import HeadSection from "~/components/shared/metaTags";
 import NetworkQrCode from "~/components/networkByIdPage/networkQrCode";
+import { useTrpcApiErrorHandler } from "~/hooks/useTrpcApiHandler";
 import { NetworkMemberStatusLog } from "~/components/memberStatusLog/networkMemberStatusLog";
 
 type OrganizationId = {
@@ -56,6 +57,16 @@ const OrganizationNetworkById = ({ orgIds }: IProps) => {
 	const { data: globalOptions } = api.settings.getAllOptions.useQuery();
 	const socketConnected = useNetworkSocketStore((s) => s.connected);
 	const { mutate: deleteNetwork } = api.network.deleteNetwork.useMutation();
+	const handleApiError = useTrpcApiErrorHandler();
+	const { mutate: releaseNetwork } = api.network.releaseNetwork.useMutation({
+		onError: handleApiError,
+		onSuccess: () => void router(`/organization/${organizationId}`),
+	});
+	const { data: me } = api.auth.me.useQuery();
+	const { data: meOrgRole } = api.org.getOrgUserRoleById.useQuery(
+		{ organizationId, userId: me?.id },
+		{ enabled: !!me?.id && !!organizationId },
+	);
 	const {
 		data: networkById,
 		isPending: loadingNetwork,
@@ -441,7 +452,25 @@ const OrganizationNetworkById = ({ orgIds }: IProps) => {
 				Network Actions
 			</div>
 			<div className="w-5/5 mx-auto  py-4 text-sm md:flex-row md:text-base">
-				<div className="flex items-end md:justify-end">
+				<div className="flex items-end gap-3 md:justify-end">
+					{meOrgRole?.role === "ADMIN" ? (
+						<button
+							onClick={() =>
+								callModal({
+									title: `${t("commonButtons.releaseNetwork")}: ${network.name}`,
+									description: t.markup(
+										"networks.networkActionModal.releaseNetwork.warningText",
+										{ strong: (chunks) => chunks },
+									),
+									yesAction: () => releaseNetwork({ nwid: network.nwid }),
+								})
+							}
+							type="button"
+							className="btn btn-outline btn-wide"
+						>
+							{t("commonButtons.releaseNetwork")}
+						</button>
+					) : null}
 					<button
 						onClick={() =>
 							callModal({
